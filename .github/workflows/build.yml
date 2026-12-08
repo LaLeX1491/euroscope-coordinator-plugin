@@ -1,0 +1,27 @@
+name: Build EuroScope plugin
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Configure Win32 build
+        run: cmake -S . -B build -A Win32
+
+      - name: Build Release DLL
+        run: cmake --build build --config Release --parallel
+
+      - name: Upload DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: euroscope-coordinator-plugin
+          path: build/Release/euroscope_coordinator_plugin.dll
+          if-no-files-found: error

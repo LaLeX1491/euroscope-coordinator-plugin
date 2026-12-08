@@ -1,0 +1,31 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "msvc-win32",
+      "displayName": "MSVC Win32 (EuroScope)",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "Win32",
+      "binaryDir": "${sourceDir}/cmake-build-msvc-win32",
+      "vendor": {
+        "jetbrains.com/clion": {
+          "toolchain": "Visual Studio"
+        }
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "msvc-win32-debug",
+      "displayName": "MSVC Win32 Debug",
+      "configurePreset": "msvc-win32",
+      "configuration": "Debug"
+    },
+    {
+      "name": "msvc-win32-release",
+      "displayName": "MSVC Win32 Release",
+      "configurePreset": "msvc-win32",
+      "configuration": "Release"
+    }
+  ]
+}
